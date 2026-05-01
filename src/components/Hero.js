@@ -1,0 +1,178 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import gsap from "gsap";
+import { TextPlugin } from "gsap/TextPlugin";
+import heroImg from "@/assets/parsonalImg.png";
+import Image from "next/image";
+import { HiDownload } from "react-icons/hi";
+import { BsBoxArrowUpRight } from "react-icons/bs";
+import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa";
+
+gsap.registerPlugin(TextPlugin);
+
+const Hero = () => {
+  const typingRef = useRef(null);
+
+  useEffect(() => {
+    const titles = [
+      "Frontend Developer",
+      "Full Stack Enthusiast",
+      "Responsive UI Developer",
+    ];
+    let mainTl = gsap.timeline({ repeat: -1 });
+
+    titles.forEach((title) => {
+      let tl = gsap.timeline({ repeat: 1, yoyo: true, repeatDelay: 1 });
+      tl.to(typingRef.current, { duration: 1, text: title, ease: "none" });
+      mainTl.add(tl);
+    });
+  }, []);
+
+  return (
+    <section
+      id="home"
+      className="min-h-screen flex items-center pt-20 relative overflow-hidden bg-grid"
+    >
+      <div className="absolute inset-0 bg-linear-to-b from-transparent via-background/50 to-background pointer-events-none"></div>
+
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <h2 className="text-primary font-semibold tracking-widest uppercase mb-4">
+              Welcome to my world
+            </h2>
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+              Hi, I'm <span className="text-gradient">Ashikur Rahman</span>
+            </h1>
+            <div className="h-8 mb-8">
+              <span className="text-2xl md:text-3xl text-foreground/80 font-medium">
+                A{" "}
+                <span
+                  ref={typingRef}
+                  className="text-secondary border-r-2 border-secondary pr-2"
+                ></span>
+              </span>
+            </div>
+            <p className="text-foreground/60 text-lg mb-10 max-w-lg leading-relaxed">
+              I build modern, high-performance web applications with a focus on
+              clean code and exceptional user experience. Based in Bangladesh,
+              crafting digital solutions for the global stage.
+            </p>
+
+            <div className="flex flex-col gap-6">
+              <div className="flex flex-wrap gap-4">
+                <motion.a
+                  href="https://drive.google.com/uc?export=download&id=1gBCbh_YeG2qHWWaydx6qmCsFxT7ssi8j"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-8 py-4 rounded-2xl bg-[#0F172A] text-white font-bold shadow-lg flex items-center gap-2"
+                >
+                  Download Resume <HiDownload className="text-xl" />
+                </motion.a>
+                <motion.a
+                  href="#projects"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-8 py-4 rounded-2xl glass font-bold border border-white/10 flex items-center gap-2 hover:bg-white/5 transition-all"
+                >
+                  View Projects <BsBoxArrowUpRight className="text-lg" />
+                </motion.a>
+              </div>
+
+              {/* Social Links */}
+              <div className="flex gap-3">
+                {[
+                  { icon: <FaGithub />, href: "https://github.com/Ashik2630" },
+                  { icon: <FaLinkedinIn />, href: "https://www.linkedin.com/in/ashikur35/" },
+                  { icon: <FaFacebookF />, href: "https://www.facebook.com/md.sabbir.468349" }
+                ].map((social, i) => (
+                  <motion.a
+                    key={i}
+                    href={social.href}
+                    target="_blank"
+                    whileHover={{ y: -3, backgroundColor: "rgba(255,255,255,0.1)" }}
+                    className="w-10 h-10 rounded-xl glass border border-white/5 flex items-center justify-center text-foreground/60 hover:text-primary transition-all"
+                  >
+                    {social.icon}
+                  </motion.a>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="relative justify-self-center md:justify-self-end"
+          >
+            <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-white/5 shadow-2xl">
+              {/* Replace with actual image later if provided */}
+              <div className="absolute inset-0 bg-linear-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+                <span className="text-9xl">
+                  <Image
+                    className="w-full mt-25"
+                    src={heroImg}
+                    alt="heroImg"
+                    width={600}
+                    height={600}
+                  />
+                </span>
+              </div>
+            </div>
+
+            {/* Animated decorative elements */}
+            <motion.div
+              animate={{ y: [0, -20, 0], x: [0, 10, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -top-10 -right-10 w-20 h-20 glass rounded-3xl flex items-center justify-center text-3xl shadow-xl z-20"
+            >
+              <span className="text-2xl font-bold">N</span>
+            </motion.div>
+
+            <motion.div
+              animate={{ y: [0, 20, 0], x: [0, -10, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -bottom-10 -left-10 w-20 h-20 glass rounded-3xl flex items-center justify-center text-3xl shadow-xl z-20"
+            >
+              ⚛️
+            </motion.div>
+
+            <motion.div
+              animate={{ y: [0, -15, 0], x: [0, -15, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute top-10 -left-20 w-16 h-16 glass rounded-2xl flex items-center justify-center text-2xl shadow-xl z-20"
+            >
+              <span className="text-blue-400">🌊</span>
+            </motion.div>
+
+            <motion.div
+              animate={{ y: [0, 25, 0], x: [0, 15, 0] }}
+              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute bottom-20 -right-20 w-16 h-16 glass rounded-2xl flex items-center justify-center text-2xl shadow-xl z-20"
+            >
+              <span className="text-orange-500 font-bold text-sm">HTML5</span>
+            </motion.div>
+
+            <motion.div
+              animate={{ y: [0, -25, 0], rotate: [0, 10, 0] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -top-20 left-10 w-14 h-14 glass rounded-2xl flex items-center justify-center text-xl shadow-xl z-20"
+            >
+              <span className="text-primary font-bold">JS</span>
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;
