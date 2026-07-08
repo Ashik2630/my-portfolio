@@ -78,14 +78,15 @@ const Navbar = () => {
             </motion.a>
           ))}
           <motion.a
-            href="#contact"
+            href="https://drive.google.com/uc?export=download&id=1gBCbh_YeG2qHWWaydx6qmCsFxT7ssi8j"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(16,185,129,0.3)" }}
             whileTap={{ scale: 0.95 }}
-            className="px-6 py-2.5 rounded-2xl bg-[#0F172A] text-white text-[11px] font-black tracking-widest hover:bg-opacity-90 transition-all shadow-lg shadow-black/20 uppercase border border-white/5"
+            className="px-6 py-2.5 rounded-2xl bg-primary text-white text-[11px] font-black tracking-widest hover:bg-opacity-90 transition-all shadow-lg shadow-black/20 uppercase border border-white/5"
+            download="Ashikur-Rahman-Frontend-Developer-Resume.pdf"
           >
-            Let&apos;s Talk
+            Download Resume
           </motion.a>
         </div>
 

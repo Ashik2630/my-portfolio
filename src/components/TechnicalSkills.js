@@ -4,14 +4,14 @@ import { motion } from "framer-motion";
 import { HiOutlineCheckBadge } from "react-icons/hi2";
 
 const frontendSkills = [
-  { name: "HTML5", level: "Expert", progress: 95 },
-  { name: "Next.js", level: "Expert", progress: 90 },
-  { name: "JavaScript", level: "Expert", progress: 92 },
-  { name: "Tailwind CSS", level: "Expert", progress: 95 },
-  { name: "Node.js", level: "Expert", progress: 85 },
-  { name: "Express.js", level: "Expert", progress: 82 },
-  { name: "MongoDB", level: "Expert", progress: 80 },
-  { name: "Better Auth", level: "Expert", progress: 78 },
+  { name: "HTML5 & CSS", level: "Advanced", progress: 95 },
+  { name: "Tailwind CSS", level: "Advanced", progress: 90 },
+  { name: "JavaScript", level: "Advanced", progress: 85 },
+  { name: "React.js", level: "Intermediate", progress: 75 },
+  { name: "Next.js", level: "Intermediate", progress: 70 },
+  { name: "Node.js", level: "Learning", progress: 40 },
+  { name: "MongoDB", level: "Learning", progress: 35 },
+  { name: "Better Auth", level: "Learning", progress: 30 },
 ];
 
 const SkillBar = ({ skill, idx }) => (

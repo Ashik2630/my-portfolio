@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import AnimatedCounter from "@/components/AnimatedCounter";
 
 const stats = [
-  { label: "Projects Delivered", value: "50+", color: "text-primary" },
-  { label: "Years Experience", value: "2+", color: "text-secondary" },
-  { label: "Satisfaction", value: "100%", color: "text-accent" },
-  { label: "Precision Support", value: "24/7", color: "text-primary" },
+  { label: "Deployed Projects", value: "6", color: "text-primary" },
+  { label: "Years Learning", value: "2+", color: "text-secondary" },
+  { label: "Core Technologies", value: "8", color: "text-accent" },
+  { label: "Availability", value: "Remote", color: "text-primary" },
 ];
 
 const About = () => {
@@ -54,7 +54,7 @@ const About = () => {
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <div className={`text-4xl font-bold mb-2 ${stat.color} group-hover:scale-110 transition-transform relative z-10`}>
-                  <AnimatedCounter value={stat.value} />
+                  {stat.label === "Availability" ? stat.value : <AnimatedCounter value={stat.value} />}
                 </div>
                 <div className="text-sm font-medium text-foreground/40 uppercase tracking-wider">
                   {stat.label}

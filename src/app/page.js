@@ -5,6 +5,7 @@ import Resume from "@/components/Resume";
 import Technologies from "@/components/Technologies";
 import TechnicalSkills from "@/components/TechnicalSkills";
 import Projects from "@/components/Projects";
+import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ParticleBackground from "@/components/ParticleBackground";
@@ -27,6 +28,7 @@ export default function Home() {
       <Technologies />
       <TechnicalSkills />
       <Projects />
+      <Experience />
       <Contact />
       <Footer />
       <BackToTop />

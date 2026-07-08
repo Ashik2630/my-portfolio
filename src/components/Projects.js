@@ -14,8 +14,8 @@ import SpotlightCard from "@/components/SpotlightCard";
 
 const projects = [
   {
-    name: "Dragon News Web",
-    description: "A modern news aggregation portal with real-time updates, category-based filtering, and a clean reading experience.",
+    name: "Dragon News Web (Featured)",
+    description: "Problem: Users needed a modern news reading experience without clutter.\nContribution: Built frontend, integrated fetching & categories.\nResult: Fast load time, mobile-first responsive.",
     tech: ["React", "Node.js", "Tailwind CSS", "Vercel"],
     github: "https://github.com/Ashik2630/Dragon-News-Web",
     live: "https://dragon-news-web.vercel.app",
@@ -23,13 +23,40 @@ const projects = [
     color: "from-orange-500/20 to-transparent",
   },
   {
-    name: "SwiftCart E-Commerce",
-    description: "High-performance shopping cart system featuring persistent storage, dynamic calculations, and smooth checkout flow.",
+    name: "SwiftCart E-Commerce (Featured)",
+    description: "Problem: Needed a seamless shopping cart system.\nContribution: Implemented persistent storage and dynamic checkout flow.\nResult: Cart persists via localStorage, smooth UX.",
     tech: [ "React", "Tailwind CSS", "Framer Motion", "React Icons"],
     github: "https://github.com/Ashik2630/SwiftCart-E-Commerce",
     live: "https://ashik2630.github.io/SwiftCart-E-Commerce/",
     image: swiftEcommerce,
     color: "from-blue-500/20 to-transparent",
+  },
+  {
+    name: "Digital Life Lesson",
+    description: "A comprehensive platform for digital life lessons featuring a user-friendly frontend client and a robust backend server.",
+    tech: ["React", "Node.js", "Tailwind CSS", "MongoDB"],
+    github: "https://github.com/Ashik2630/DigiLifeLessonClient",
+    live: "https://digital-life-lessons-client-mu.vercel.app",
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070",
+    color: "from-purple-500/20 to-transparent",
+  },
+  {
+    name: "Idea Vault",
+    description: "Securely store, organize, and manage your creative ideas. Built with a focus on seamless user experience and modern UI.",
+    tech: ["React", "Tailwind CSS", "Express.js", "Vercel"],
+    github: "https://github.com/Ashik2630/ideavault-client",
+    live: "https://ideavault-client-phi.vercel.app",
+    image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=2070",
+    color: "from-indigo-500/20 to-transparent",
+  },
+  {
+    name: "BPL Dream 11 Team",
+    description: "Build and manage your fantasy cricket team for the BPL tournament with dynamic player selection and responsive layout.",
+    tech: ["React", "JavaScript", "Tailwind CSS"],
+    github: "https://github.com/Ashik2630/BPL-Dream-11-Cricket-Team",
+    live: "https://bpl-dream-11-cricket-team.vercel.app",
+    image: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=2067",
+    color: "from-green-500/20 to-transparent",
   },
   {
     name: "DigiTools Pro",
@@ -48,25 +75,7 @@ const projects = [
     live: "https://keen-keeper-jc1z.vercel.app/",
     image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070",
     color: "from-blue-500/20 to-transparent",
-  },
-  {
-    name: "TechWave 2.0",
-    description: "Futuristic tech landing page with glassmorphic UI components, advanced animations, and a sleek responsive design.",
-    tech: ["HTML5", "CSS3", "JavaScript", "DaisyUI" ],
-    github: "https://github.com/Ashik2630/TechWave-2.0",
-    live: "https://ashik2630.github.io/TechWave-2.0/",
-    image: techWeb,
-    color: "from-cyan-500/20 to-transparent",
-  },
-  {
-    name: "Architect G3 Website",
-    description: "Premium architectural firm portfolio showcasing minimalist structural design and high-quality project galleries.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/Ashik2630/g3-architects-website",
-    live: "https://ashik2630.github.io/g3-architects-website/",
-    image: architectG3,
-    color: "from-emerald-500/20 to-transparent",
-  },
+  }
 ];
 
 const Projects = () => {
@@ -110,6 +119,7 @@ const Projects = () => {
                     src={project.image}
                     alt={project.name}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className={`absolute inset-0 bg-linear-to-t ${project.color} opacity-60`}></div>
@@ -121,7 +131,7 @@ const Projects = () => {
                 <h3 className="text-2xl font-bold mb-4 group-hover:text-primary transition-colors">
                   {project.name}
                 </h3>
-                <p className="text-foreground/60 text-sm leading-relaxed mb-6 line-clamp-3">
+                <p className="text-foreground/60 text-sm leading-relaxed mb-6 whitespace-pre-line line-clamp-none min-h-[5rem]">
                   {project.description}
                 </p>
 
@@ -170,7 +180,7 @@ const Projects = () => {
           whileInView={{ opacity: 1 }}
           className="mt-20 text-center"
         >
-          <a href="#" className="inline-flex items-center gap-2 text-foreground/40 hover:text-primary transition-colors font-bold uppercase tracking-widest text-sm">
+          <a href="https://github.com/Ashik2630?tab=repositories" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-foreground/40 hover:text-primary transition-colors font-bold uppercase tracking-widest text-sm">
             <span>View More Projects</span>
             <span className="text-xl">→</span>
           </a>

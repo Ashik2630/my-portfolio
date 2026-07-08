@@ -8,7 +8,8 @@ import heroImg from "@/assets/parsonalImg.png";
 import Image from "next/image";
 import { HiDownload } from "react-icons/hi";
 import { BsBoxArrowUpRight } from "react-icons/bs";
-import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { HiOutlineMail } from "react-icons/hi";
 import MagneticWrapper from "@/components/MagneticWrapper";
 
 gsap.registerPlugin(TextPlugin);
@@ -18,9 +19,9 @@ const Hero = () => {
 
   useEffect(() => {
     const titles = [
-      "Frontend Developer",
-      "Full Stack Enthusiast",
-      "Responsive UI Developer",
+      "React & Next.js",
+      "Modern UIs",
+      "REST APIs",
     ];
     let mainTl = gsap.timeline({ repeat: -1 });
 
@@ -45,15 +46,16 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-primary font-semibold tracking-widest uppercase mb-4">
-              Welcome to my world
-            </h2>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-semibold text-sm mb-6">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+              Open to Internship / Junior Frontend Roles
+            </div>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
               Hi, I'm <span className="text-gradient">Ashikur Rahman</span>
             </h1>
             <div className="h-8 mb-8">
               <span className="text-2xl md:text-3xl text-foreground/80 font-medium">
-                A{" "}
+                Frontend Developer |{" "}
                 <span
                   ref={typingRef}
                   className="text-secondary border-r-2 border-secondary pr-2"
@@ -61,9 +63,7 @@ const Hero = () => {
               </span>
             </div>
             <p className="text-foreground/60 text-lg mb-10 max-w-lg leading-relaxed">
-              I build modern, high-performance web applications with a focus on
-              clean code and exceptional user experience. Based in Bangladesh,
-              crafting digital solutions for the global stage.
+              Built 6+ deployed apps with React, Next.js, and REST APIs. Based in Bangladesh | Open to Remote Internships | Reply within 24h.
             </p>
 
             <div className="flex flex-col gap-6">
@@ -96,7 +96,7 @@ const Hero = () => {
                 {[
                   { icon: <FaGithub />, href: "https://github.com/Ashik2630" },
                   { icon: <FaLinkedinIn />, href: "https://www.linkedin.com/in/ashikur35/" },
-                  { icon: <FaFacebookF />, href: "https://www.facebook.com/md.sabbir.468349" }
+                  { icon: <HiOutlineMail />, href: "mailto:ashikur35@gmail.com" }
                 ].map((social, i) => (
                   <motion.a
                     key={i}
@@ -130,6 +130,7 @@ const Hero = () => {
                     alt="heroImg"
                     width={600}
                     height={600}
+                    priority
                   />
                 </span>
               </div>

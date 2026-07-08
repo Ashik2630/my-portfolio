@@ -12,12 +12,12 @@ export default function Preloader() {
       setProgress((p) => {
         if (p >= 100) {
           clearInterval(interval);
-          setTimeout(() => setLoading(false), 400);
+          setTimeout(() => setLoading(false), 200);
           return 100;
         }
-        return p + Math.random() * 15 + 5;
+        return p + Math.random() * 40 + 20;
       });
-    }, 100);
+    }, 50);
 
     return () => clearInterval(interval);
   }, []);
