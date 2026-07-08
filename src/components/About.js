@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import AnimatedCounter from "@/components/AnimatedCounter";
 
 const stats = [
   { label: "Projects Delivered", value: "50+", color: "text-primary" },
@@ -48,10 +49,12 @@ const About = () => {
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="glass p-8 rounded-3xl border border-white/5 flex flex-col items-center justify-center text-center group hover:border-primary/20 transition-all duration-500"
+                whileHover={{ y: -5, borderColor: "rgba(16,185,129,0.3)" }}
+                className="glass p-8 rounded-3xl border border-white/5 flex flex-col items-center justify-center text-center group hover:border-primary/20 transition-all duration-500 relative overflow-hidden"
               >
-                <div className={`text-4xl font-bold mb-2 ${stat.color} group-hover:scale-110 transition-transform`}>
-                  {stat.value}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className={`text-4xl font-bold mb-2 ${stat.color} group-hover:scale-110 transition-transform relative z-10`}>
+                  <AnimatedCounter value={stat.value} />
                 </div>
                 <div className="text-sm font-medium text-foreground/40 uppercase tracking-wider">
                   {stat.label}

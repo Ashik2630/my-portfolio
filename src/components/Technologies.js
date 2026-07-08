@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import githubImg from "@/assets/github.png";
 import Image from "next/image";
+import Marquee from "@/components/Marquee";
 
 const technologies = [
   { name: "JavaScript", icon: "JS", color: "text-[#F7DF1E]" },
@@ -43,7 +44,13 @@ const Technologies = () => {
           </motion.p>
         </div>
 
-        <div className="max-w-5xl mx-auto">
+        {/* Infinite Marquee */}
+        <Marquee
+          items={technologies.map((t) => t.name)}
+          speed={25}
+        />
+
+        <div className="max-w-5xl mx-auto mt-12">
           {/* First Row: 5 items */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
             {technologies.slice(0, 5).map((tech, idx) => (
@@ -71,10 +78,11 @@ const TechCard = ({ tech, idx }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ delay: idx * 0.1, type: "spring", stiffness: 100 }}
-    className="flex flex-col items-center group"
+    whileHover={{ y: -8, scale: 1.05 }}
+    className="flex flex-col items-center group cursor-default"
   >
     <div className="w-24 h-24 rounded-full glass border border-white/5 flex items-center justify-center mb-4 group-hover:border-primary/50 group-hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] transition-all duration-500 relative overflow-hidden">
-      <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity" />
       <div className={`text-3xl font-bold ${tech.color} z-10 transition-transform duration-500 group-hover:scale-110 flex items-center justify-center`}>
         {tech.name === "GitHub" ? (
           <Image 

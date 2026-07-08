@@ -9,6 +9,7 @@ import architectG3 from "@/assets/projects/architect_g3.png";
 import digitools from "@/assets/projects/digitools.png";
 import { FaGithub  } from "react-icons/fa";
 import { BsBoxArrowUpRight } from "react-icons/bs";
+import SpotlightCard from "@/components/SpotlightCard";
 
 
 const projects = [
@@ -94,13 +95,13 @@ const Projects = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {projects.map((project, idx) => (
+            <SpotlightCard key={project.name}>
             <motion.div
-              key={project.name}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
-              className="flex flex-col glass rounded-[2.5rem] overflow-hidden border border-white/5 hover:border-white/20 transition-all duration-500 group"
+              className="flex flex-col glass rounded-[2.5rem] overflow-hidden border border-white/5 hover:border-white/20 transition-all duration-500 group h-full"
             >
               {/* Image Container */}
               <div className="relative aspect-video overflow-hidden p-3">
@@ -138,23 +139,28 @@ const Projects = () => {
 
                 {/* Buttons */}
                 <div className="mt-auto flex gap-3">
-                  <a 
+                  <motion.a 
                     href={project.github} 
                     target="_blank"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     className="flex-1 py-3 px-4 rounded-2xl glass border border-white/10 flex items-center justify-center gap-2 text-xs font-bold hover:bg-white/5 transition-all"
                   >
                     <span className="flex items-center gap-2"><FaGithub className="text-xl"/> GitHub</span>
-                  </a>
-                  <a 
+                  </motion.a>
+                  <motion.a 
                     href={project.live} 
                     target="_blank"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     className="flex-1 py-3 px-4 rounded-2xl bg-primary text-white flex items-center justify-center gap-2 text-xs font-bold hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all"
                   >
                     <span className="flex gap-2 items-center"><BsBoxArrowUpRight className="text-lg" /> Live Demo  </span>
-                  </a>
+                  </motion.a>
                 </div>
               </div>
             </motion.div>
+            </SpotlightCard>
           ))}
         </div>
 

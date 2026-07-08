@@ -118,7 +118,7 @@ const Contact = () => {
                         name="name"
                         type="text"
                         placeholder="Enter Your Name"
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:border-primary outline-none transition-all"
+                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:border-primary focus:shadow-[0_0_20px_rgba(16,185,129,0.1)] outline-none transition-all"
                       />
                     </div>
                     <div className="space-y-2">
@@ -128,7 +128,7 @@ const Contact = () => {
                         name="email"
                         type="email"
                         placeholder="Enter Your Email"
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:border-primary outline-none transition-all"
+                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:border-primary focus:shadow-[0_0_20px_rgba(16,185,129,0.1)] outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -142,9 +142,11 @@ const Contact = () => {
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:border-primary outline-none transition-all resize-none"
                     ></textarea>
                   </div>
-                  <button
+                  <motion.button
                     disabled={isLoading}
                     type="submit"
+                    whileHover={{ scale: 1.02, boxShadow: "0 0 30px rgba(16,185,129,0.3)" }}
+                    whileTap={{ scale: 0.98 }}
                     className="w-full py-4 rounded-xl bg-primary text-white font-bold shadow-lg shadow-primary/20 hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {isLoading ? (
@@ -152,7 +154,7 @@ const Contact = () => {
                     ) : (
                       "Send Message"
                     )}
-                  </button>
+                  </motion.button>
                 </motion.form>
               ) : (
                 <motion.div

@@ -4,20 +4,56 @@ import { motion } from "framer-motion";
 import { HiOutlineCheckBadge } from "react-icons/hi2";
 
 const frontendSkills = [
-  { name: "HTML5", level: "Expert" },
-  { name: "Next.js", level: "Expert" },
-  { name: "JavaScript", level: "Expert" },
-  { name: "Tailwind CSS", level: "Expert" },
-  { name: "Node.js", level: "Expert" },
-  { name: "Express.js", level: "Expert" },
-  { name: "MongoDB", level: "Expert" },
-  { name: "Better Auth", level: "Expert" },
+  { name: "HTML5", level: "Expert", progress: 95 },
+  { name: "Next.js", level: "Expert", progress: 90 },
+  { name: "JavaScript", level: "Expert", progress: 92 },
+  { name: "Tailwind CSS", level: "Expert", progress: 95 },
+  { name: "Node.js", level: "Expert", progress: 85 },
+  { name: "Express.js", level: "Expert", progress: 82 },
+  { name: "MongoDB", level: "Expert", progress: 80 },
+  { name: "Better Auth", level: "Expert", progress: 78 },
 ];
+
+const SkillBar = ({ skill, idx }) => (
+  <motion.div
+    initial={{ opacity: 0, x: -20 }}
+    whileInView={{ opacity: 1, x: 0 }}
+    viewport={{ once: true }}
+    transition={{ delay: 0.1 * idx, duration: 0.5 }}
+    className="group/item"
+  >
+    <div className="flex gap-4 items-start mb-3">
+      <div className="text-primary text-2xl mt-0.5 group-hover/item:scale-125 transition-transform duration-300">
+        <HiOutlineCheckBadge />
+      </div>
+      <div className="flex-1">
+        <div className="flex justify-between items-center mb-2">
+          <h4 className="font-bold text-xl leading-none group-hover/item:text-primary transition-colors">
+            {skill.name}
+          </h4>
+          <span className="text-xs text-foreground/40 font-bold uppercase tracking-widest">
+            {skill.level}
+          </span>
+        </div>
+        <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+          <motion.div
+            initial={{ width: 0 }}
+            whileInView={{ width: `${skill.progress}%` }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, delay: 0.2 + idx * 0.1, ease: "easeOut" }}
+            className="h-full bg-gradient-to-r from-primary to-secondary rounded-full relative"
+          >
+            <div className="absolute inset-0 bg-white/20 animate-pulse-glow rounded-full" />
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  </motion.div>
+);
 
 const TechnicalSkills = () => {
   return (
     <section id="skills" className="py-24 bg-black/40 relative overflow-hidden">
-      {/* Decorative background blobs */}
       <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
       <div className="absolute bottom-1/2 right-1/4 w-64 h-64 bg-secondary/10 rounded-full blur-[100px] pointer-events-none"></div>
 
@@ -44,7 +80,6 @@ const TechnicalSkills = () => {
         </div>
 
         <div className="max-w-2xl mx-auto">
-          {/* Frontend Card - Centered */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -52,39 +87,18 @@ const TechnicalSkills = () => {
             transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
             className="glass p-10 md:p-16 rounded-[3rem] border border-white/5 hover:border-primary/20 transition-all duration-700 shadow-2xl relative group"
           >
-            {/* Animated border glow on hover */}
             <div className="absolute inset-0 rounded-[3rem] bg-linear-to-br from-primary/20 to-secondary/20 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-700 -z-10"></div>
 
             <h3 className="text-3xl font-bold mb-16 text-center text-foreground/90 tracking-tight">
               Frontend <span className="text-primary">Development</span>
             </h3>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-12">
+            <div className="grid grid-cols-1 gap-y-8">
               {frontendSkills.map((skill, idx) => (
-                <motion.div 
-                  key={idx}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.1 * idx, duration: 0.5 }}
-                  className="flex gap-4 items-start group/item"
-                >
-                  <div className="text-primary text-2xl mt-0.5 group-hover/item:scale-125 transition-transform duration-300">
-                    <HiOutlineCheckBadge />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-xl leading-none mb-1.5 group-hover/item:text-primary transition-colors">
-                      {skill.name}
-                    </h4>
-                    <span className="text-xs text-foreground/40 font-bold uppercase tracking-widest">
-                      {skill.level}
-                    </span>
-                  </div>
-                </motion.div>
+                <SkillBar key={skill.name} skill={skill} idx={idx} />
               ))}
             </div>
 
-            {/* Bottom accent */}
             <div className="mt-16 w-full h-px bg-linear-to-r from-transparent via-white/10 to-transparent"></div>
           </motion.div>
         </div>

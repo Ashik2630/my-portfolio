@@ -9,6 +9,7 @@ import Image from "next/image";
 import { HiDownload } from "react-icons/hi";
 import { BsBoxArrowUpRight } from "react-icons/bs";
 import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa";
+import MagneticWrapper from "@/components/MagneticWrapper";
 
 gsap.registerPlugin(TextPlugin);
 
@@ -67,23 +68,27 @@ const Hero = () => {
 
             <div className="flex flex-col gap-6">
               <div className="flex flex-wrap gap-4">
-                <motion.a
-                  href="https://drive.google.com/uc?export=download&id=1gBCbh_YeG2qHWWaydx6qmCsFxT7ssi8j"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 rounded-2xl bg-[#0F172A] text-white font-bold shadow-lg flex items-center gap-2"
-                >
-                  Download Resume <HiDownload className="text-xl" />
-                </motion.a>
-                <motion.a
-                  href="#projects"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 rounded-2xl glass font-bold border border-white/10 flex items-center gap-2 hover:bg-white/5 transition-all"
-                >
-                  View Projects <BsBoxArrowUpRight className="text-lg" />
-                </motion.a>
+                <MagneticWrapper>
+                  <motion.a
+                    href="https://drive.google.com/uc?export=download&id=1gBCbh_YeG2qHWWaydx6qmCsFxT7ssi8j"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="px-8 py-4 rounded-2xl bg-[#0F172A] text-white font-bold shadow-lg flex items-center gap-2 border border-white/5 hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] transition-shadow"
+                  >
+                    Download Resume <HiDownload className="text-xl" />
+                  </motion.a>
+                </MagneticWrapper>
+                <MagneticWrapper>
+                  <motion.a
+                    href="#projects"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="px-8 py-4 rounded-2xl glass font-bold border border-white/10 flex items-center gap-2 hover:bg-white/5 transition-all"
+                  >
+                    View Projects <BsBoxArrowUpRight className="text-lg" />
+                  </motion.a>
+                </MagneticWrapper>
               </div>
 
               {/* Social Links */}
@@ -113,7 +118,9 @@ const Hero = () => {
             transition={{ duration: 1, delay: 0.2 }}
             className="relative justify-self-center md:justify-self-end"
           >
-            <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-white/5 shadow-2xl">
+            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-primary/30 via-secondary/20 to-accent/20 blur-2xl animate-pulse-glow" />
+
+            <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl glow-ring">
               {/* Replace with actual image later if provided */}
               <div className="absolute inset-0 bg-linear-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
                 <span className="text-9xl">
@@ -170,6 +177,28 @@ const Hero = () => {
             </motion.div>
           </motion.div>
         </div>
+
+        {/* Scroll indicator */}
+        <motion.a
+          href="#about"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-foreground/30 hover:text-primary transition-colors"
+        >
+          <span className="text-[10px] uppercase tracking-[0.3em] font-bold">Scroll</span>
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+            className="w-5 h-8 rounded-full border-2 border-current flex items-start justify-center p-1"
+          >
+            <motion.div
+              animate={{ y: [0, 12, 0], opacity: [1, 0, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+              className="w-1 h-2 bg-current rounded-full"
+            />
+          </motion.div>
+        </motion.a>
       </div>
     </section>
   );

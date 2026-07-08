@@ -8,38 +8,53 @@ import Image from "next/image";
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  const navLinks = [
+    { name: "Home", href: "#home", id: "home" },
+    { name: "About", href: "#about", id: "about" },
+    { name: "Resume", href: "#resume", id: "resume" },
+    { name: "Skills", href: "#skills", id: "skills" },
+    { name: "Projects", href: "#projects", id: "projects" },
+    { name: "Contact", href: "#contact", id: "contact" },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+
+      const sections = navLinks.map((l) => l.id);
+      const scrollPos = window.scrollY + 200;
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
     };
+
     window.addEventListener("scroll", handleScroll);
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Resume", href: "#resume" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" },
-  ];
-
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? " glass shadow-lg" : " bg-transparent"
+      className={`fixed top-[3px] w-full z-50 transition-all duration-500 ${
+        isScrolled ? "glass shadow-lg shadow-black/20" : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-6 flex justify-between items-center">
-        <motion.div
+      <div className="container mx-auto px-6 flex justify-between items-center py-1">
+        <motion.a
+          href="#home"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           className="text-2xl font-bold text-gradient cursor-pointer"
         >
           <Image src={nameImg} alt="nameImg" width={100} height={120}/>
-        </motion.div>
+        </motion.a>
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-8">
@@ -50,18 +65,27 @@ const Navbar = () => {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="text-sm font-medium hover:text-primary transition-colors"
+              className={`relative text-sm font-medium transition-colors group ${
+                activeSection === link.id ? "text-primary" : "hover:text-primary"
+              }`}
             >
               {link.name}
+              <span
+                className={`absolute -bottom-1 left-0 h-0.5 bg-primary rounded-full transition-all duration-300 ${
+                  activeSection === link.id ? "w-full" : "w-0 group-hover:w-full"
+                }`}
+              />
             </motion.a>
           ))}
           <motion.a
             href="#contact"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="px-6 py-2.5 rounded-2xl bg-[#0F172A] text-white text-[11px] font-black tracking-widest hover:bg-opacity-90 transition-all shadow-lg shadow-black/20 uppercase"
+            whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(16,185,129,0.3)" }}
+            whileTap={{ scale: 0.95 }}
+            className="px-6 py-2.5 rounded-2xl bg-[#0F172A] text-white text-[11px] font-black tracking-widest hover:bg-opacity-90 transition-all shadow-lg shadow-black/20 uppercase border border-white/5"
           >
-            Let's Talk
+            Let&apos;s Talk
           </motion.a>
         </div>
 
@@ -70,6 +94,7 @@ const Navbar = () => {
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="p-2"
+            aria-label="Toggle menu"
           >
             <div className={`w-6 h-0.5 bg-white mb-1.5 transition-all ${isMobileMenuOpen ? "rotate-45 translate-y-2" : ""}`}></div>
             <div className={`w-6 h-0.5 bg-white mb-1.5 ${isMobileMenuOpen ? "opacity-0" : ""}`}></div>
@@ -93,14 +118,19 @@ const Navbar = () => {
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-lg font-medium hover:text-primary transition-colors"
+                  className={`text-lg font-medium transition-colors ${
+                    activeSection === link.id ? "text-primary" : "hover:text-primary"
+                  }`}
                 >
                   {link.name}
                 </a>
               ))}
-              <button className="w-full py-3 rounded-xl bg-primary text-white font-semibold">
+              <a
+                href="https://drive.google.com/uc?export=download&id=1gBCbh_YeG2qHWWaydx6qmCsFxT7ssi8j"
+                className="w-full py-3 rounded-xl bg-primary text-white font-semibold text-center"
+              >
                 Resume
-              </button>
+              </a>
             </div>
           </motion.div>
         )}
