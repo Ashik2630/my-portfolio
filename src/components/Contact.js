@@ -65,15 +65,15 @@ const Contact = () => {
             <div>
               <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
               <div className="space-y-6">
-                <div className="flex items-center gap-4 group">
+                <a href="mailto:ashik426370@gmail.com" className="flex items-center gap-4 group">
                   <div className="w-12 h-12 rounded-2xl glass flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
                     <span className="text-xl">📧</span>
                   </div>
                   <div>
                     <div className="text-sm text-foreground/50">Email Address</div>
-                    <div className="font-medium text-lg">ashik426370@gmail.com</div>
+                    <div className="font-medium text-lg group-hover:text-primary transition-colors">ashik426370@gmail.com</div>
                   </div>
-                </div>
+                </a>
                 <div className="flex items-center gap-4 group">
                   <div className="w-12 h-12 rounded-2xl glass flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all">
                     <span className="text-xl">🌐</span>

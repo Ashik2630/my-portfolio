@@ -70,7 +70,8 @@ const Hero = () => {
               <div className="flex flex-wrap gap-4">
                 <MagneticWrapper>
                   <motion.a
-                    href="https://drive.google.com/uc?export=download&id=1gBCbh_YeG2qHWWaydx6qmCsFxT7ssi8j"
+                    href="https://docs.google.com/document/d/1Vn8onbzJsXJ4JyvW6qJgi_mOZZZjp2UzM43FDCB0hrI/export?format=pdf"
+                    target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -96,7 +97,7 @@ const Hero = () => {
                 {[
                   { icon: <FaGithub />, href: "https://github.com/Ashik2630" },
                   { icon: <FaLinkedinIn />, href: "https://www.linkedin.com/in/ashikur35/" },
-                  { icon: <HiOutlineMail />, href: "mailto:ashikur35@gmail.com" }
+                  { icon: <HiOutlineMail />, href: "mailto:ashik426370@gmail.com" }
                 ].map((social, i) => (
                   <motion.a
                     key={i}
@@ -108,6 +109,22 @@ const Hero = () => {
                     {social.icon}
                   </motion.a>
                 ))}
+              </div>
+
+              {/* Recruiter Impact Stats Banner */}
+              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-white/5">
+                <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-center hover:border-primary/30 transition-colors">
+                  <div className="text-xl font-black text-primary">6+</div>
+                  <div className="text-[10px] text-foreground/50 font-bold uppercase tracking-wider">Live Apps</div>
+                </div>
+                <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-center hover:border-secondary/30 transition-colors">
+                  <div className="text-xl font-black text-secondary">98%</div>
+                  <div className="text-[10px] text-foreground/50 font-bold uppercase tracking-wider">Lighthouse Score</div>
+                </div>
+                <div className="p-3 rounded-2xl bg-white/5 border border-white/5 text-center hover:border-emerald-400/30 transition-colors">
+                  <div className="text-xl font-black text-emerald-400">&lt; 24h</div>
+                  <div className="text-[10px] text-foreground/50 font-bold uppercase tracking-wider">Reply Time</div>
+                </div>
               </div>
             </div>
           </motion.div>

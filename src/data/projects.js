@@ -1,0 +1,110 @@
+import careerAi from "@/assets/projects/career_ai.png";
+import shobujBangla from "@/assets/projects/shobuj_bangla.png";
+import ideaVault from "@/assets/projects/idea_vault.png";
+import dragonNews from "@/assets/projects/dragon_news.png";
+import swiftEcommerce from "@/assets/projects/swift_ecommerce.png";
+import digitools from "@/assets/projects/digitools.png";
+
+export const allProjects = [
+  {
+    id: "careerai",
+    name: "CareerAI (Featured)",
+    description: "Problem: Job seekers struggle with resume optimization & skill roadmapping.\nContribution: Built AI-powered resume analysis, skill gap tracking, & automated roadmaps.\nResult: 85% success rate with real-time feedback.",
+    tech: ["Next.js", "React", "Tailwind CSS", "AI / OpenAI", "Vercel"],
+    github: "https://github.com/Ashik2630/careerai-client",
+    live: "https://careerai-client.vercel.app",
+    image: careerAi,
+    color: "from-purple-500/20 to-transparent",
+    featured: true,
+  },
+  {
+    id: "shobujbangla",
+    name: "ShobujBangla (Featured)",
+    description: "Problem: Nature lovers need a modern platform to discover eco-tourism in Bangladesh.\nContribution: Built destination discovery, category filters, & community stories.\nResult: Fast, interactive, & mobile-first experience.",
+    tech: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "Vercel"],
+    github: "https://github.com/Ashik2630/shobuj-bangla",
+    live: "https://shobuj-bangla.vercel.app",
+    image: shobujBangla,
+    color: "from-emerald-500/20 to-transparent",
+    featured: true,
+  },
+  {
+    id: "ideavault",
+    name: "Idea Vault (Featured)",
+    description: "Problem: Creative minds need a structured place to organize project ideas.\nContribution: Built secure idea storage, categorizations, & custom dashboards.\nResult: Fast note management with smooth glassmorphism UI.",
+    tech: ["React", "Tailwind CSS", "Express.js", "MongoDB", "Vercel"],
+    github: "https://github.com/Ashik2630/ideavault-client",
+    live: "https://ideavault-client-phi.vercel.app",
+    image: ideaVault,
+    color: "from-indigo-500/20 to-transparent",
+    featured: true,
+  },
+  {
+    id: "dragonnews",
+    name: "Dragon News Web",
+    description: "Problem: Users needed a modern news reading experience without clutter.\nContribution: Built frontend, integrated fetching & categories.\nResult: Fast load time, mobile-first responsive.",
+    tech: ["React", "Node.js", "Tailwind CSS", "Vercel"],
+    github: "https://github.com/Ashik2630/Dragon-News-Web",
+    live: "https://dragon-news-web.vercel.app",
+    image: dragonNews,
+    color: "from-orange-500/20 to-transparent",
+    featured: false,
+  },
+  {
+    id: "swiftcart",
+    name: "SwiftCart E-Commerce",
+    description: "Problem: Needed a seamless shopping cart system.\nContribution: Implemented persistent storage and dynamic checkout flow.\nResult: Cart persists via localStorage, smooth UX.",
+    tech: ["React", "Tailwind CSS", "Framer Motion", "React Icons"],
+    github: "https://github.com/Ashik2630/SwiftCart-E-Commerce",
+    live: "https://ashik2630.github.io/SwiftCart-E-Commerce/",
+    image: swiftEcommerce,
+    color: "from-blue-500/20 to-transparent",
+    featured: false,
+  },
+  {
+    id: "digitallifelesson",
+    name: "Digital Life Lesson",
+    description: "A comprehensive platform for digital life lessons featuring a user-friendly frontend client and a robust backend server.",
+    tech: ["React", "Node.js", "Tailwind CSS", "MongoDB"],
+    github: "https://github.com/Ashik2630/DigiLifeLessonClient",
+    live: "https://digital-life-lessons-client-mu.vercel.app",
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070",
+    color: "from-purple-500/20 to-transparent",
+    featured: false,
+  },
+  {
+    id: "bpldream11",
+    name: "BPL Dream 11 Team",
+    description: "Build and manage your fantasy cricket team for the BPL tournament with dynamic player selection and responsive layout.",
+    tech: ["React", "JavaScript", "Tailwind CSS"],
+    github: "https://github.com/Ashik2630/BPL-Dream-11-Cricket-Team",
+    live: "https://bpl-dream-11-cricket-team.vercel.app",
+    image: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=2067",
+    color: "from-green-500/20 to-transparent",
+    featured: false,
+  },
+  {
+    id: "digitools",
+    name: "DigiTools Pro",
+    description: "A comprehensive digital utilities platform offering AI-powered writing assistants, social media content generators, and specialized gadget tools.",
+    tech: ["React", "JavaScript", "Tailwind CSS", "AOS"],
+    github: "https://github.com/Ashik2630/A6-Digitools-Platform",
+    live: "https://vermillion-horse-be9e72.netlify.app/",
+    image: digitools,
+    color: "from-emerald-500/20 to-transparent",
+    featured: false,
+  },
+  {
+    id: "keenkeeper",
+    name: "KeenKeeper",
+    description: "An advanced relationship management dashboard that helps users track interactions with friends and family through automated reminders and interaction stats.",
+    tech: ["React", "JavaScript", "Tailwind CSS", "Chart.js"],
+    github: "https://github.com/Ashik2630/keen-keeper",
+    live: "https://keen-keeper-jc1z.vercel.app/",
+    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070",
+    color: "from-blue-500/20 to-transparent",
+    featured: false,
+  }
+];
+
+export const featuredProjects = allProjects.filter((p) => p.featured);

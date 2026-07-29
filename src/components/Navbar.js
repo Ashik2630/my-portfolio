@@ -11,12 +11,12 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState("home");
 
   const navLinks = [
-    { name: "Home", href: "#home", id: "home" },
-    { name: "About", href: "#about", id: "about" },
-    { name: "Resume", href: "#resume", id: "resume" },
-    { name: "Skills", href: "#skills", id: "skills" },
-    { name: "Projects", href: "#projects", id: "projects" },
-    { name: "Contact", href: "#contact", id: "contact" },
+    { name: "Home", href: "/#home", id: "home" },
+    { name: "About", href: "/#about", id: "about" },
+    { name: "Resume", href: "/#resume", id: "resume" },
+    { name: "Skills", href: "/#skills", id: "skills" },
+    { name: "Projects", href: "/#projects", id: "projects" },
+    { name: "Contact", href: "/#contact", id: "contact" },
   ];
 
   useEffect(() => {
@@ -78,13 +78,14 @@ const Navbar = () => {
             </motion.a>
           ))}
           <motion.a
-            href="https://drive.google.com/uc?export=download&id=1gBCbh_YeG2qHWWaydx6qmCsFxT7ssi8j"
+            href="https://docs.google.com/document/d/1Vn8onbzJsXJ4JyvW6qJgi_mOZZZjp2UzM43FDCB0hrI/export?format=pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(16,185,129,0.3)" }}
             whileTap={{ scale: 0.95 }}
             className="px-6 py-2.5 rounded-2xl bg-primary text-white text-[11px] font-black tracking-widest hover:bg-opacity-90 transition-all shadow-lg shadow-black/20 uppercase border border-white/5"
-            download="Ashikur-Rahman-Frontend-Developer-Resume.pdf"
           >
             Download Resume
           </motion.a>
@@ -127,7 +128,9 @@ const Navbar = () => {
                 </a>
               ))}
               <a
-                href="https://drive.google.com/uc?export=download&id=1gBCbh_YeG2qHWWaydx6qmCsFxT7ssi8j"
+                href="https://docs.google.com/document/d/1Vn8onbzJsXJ4JyvW6qJgi_mOZZZjp2UzM43FDCB0hrI/export?format=pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full py-3 rounded-xl bg-primary text-white font-semibold text-center"
               >
                 Resume

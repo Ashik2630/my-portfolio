@@ -39,7 +39,7 @@ const Footer = () => {
               <nav className="flex flex-col gap-2">
                 <a href="https://github.com/Ashik2630" target="_blank" rel="noopener noreferrer" className="text-sm text-foreground/60 hover:text-primary transition-colors">GitHub</a>
                 <a href="https://www.linkedin.com/in/ashikur35/" target="_blank" rel="noopener noreferrer" className="text-sm text-foreground/60 hover:text-primary transition-colors">LinkedIn</a>
-                <a href="mailto:ashikur35@gmail.com" className="text-sm text-foreground/60 hover:text-primary transition-colors">Email</a>
+                <a href="mailto:ashik426370@gmail.com" className="text-sm text-foreground/60 hover:text-primary transition-colors">Email</a>
               </nav>
             </div>
           </div>
