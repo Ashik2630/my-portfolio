@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IoClose } from "react-icons/io5";
-import { FaGithub, FaCheckCircle, FaCode, FaChartLine, FaLayerGroup } from "react-icons/fa";
+import { FaGithub, FaCheckCircle, FaCode, FaChartLine, FaLayerGroup, FaExclamationTriangle, FaRocket } from "react-icons/fa";
 import { BsBoxArrowUpRight } from "react-icons/bs";
 
 export default function ProjectCaseStudyModal({ isOpen, onClose, study, project }) {
@@ -51,6 +51,7 @@ export default function ProjectCaseStudyModal({ isOpen, onClose, study, project 
           <div className="flex border-b border-white/10 bg-white/5 px-6 md:px-8 gap-4 overflow-x-auto">
             {[
               { id: "overview", label: "Overview", icon: <FaLayerGroup /> },
+              { id: "challenges", label: "Challenges & Roadmap", icon: <FaExclamationTriangle /> },
               { id: "architecture", label: "Architecture", icon: <FaCode /> },
               { id: "metrics", label: "Impact Metrics", icon: <FaChartLine /> },
             ].map((tab) => (
@@ -101,6 +102,46 @@ export default function ProjectCaseStudyModal({ isOpen, onClose, study, project 
                       </span>
                     ))}
                   </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === "challenges" && (
+              <div className="space-y-6">
+                <div className="space-y-4">
+                  <h4 className="text-sm font-bold text-yellow-400 uppercase tracking-wider flex items-center gap-2">
+                    <FaExclamationTriangle /> Challenges Faced During Development
+                  </h4>
+                  <ul className="space-y-3">
+                    {study.challenges?.map((challenge, idx) => (
+                      <li key={idx} className="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-yellow-500/10 text-sm text-foreground/80">
+                        <span className="w-2 h-2 rounded-full bg-yellow-400 mt-2 shrink-0"></span>
+                        <span>{challenge}</span>
+                      </li>
+                    )) || (
+                      <li className="p-4 rounded-xl bg-white/5 text-sm text-foreground/60">
+                        Optimizing state updates and ensuring full responsiveness across target browsers.
+                      </li>
+                    )}
+                  </ul>
+                </div>
+
+                <div className="space-y-4 pt-4 border-t border-white/5">
+                  <h4 className="text-sm font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
+                    <FaRocket /> Potential Improvements & Future Plans
+                  </h4>
+                  <ul className="space-y-3">
+                    {study.futurePlans?.map((plan, idx) => (
+                      <li key={idx} className="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-emerald-500/10 text-sm text-foreground/80">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 mt-2 shrink-0"></span>
+                        <span>{plan}</span>
+                      </li>
+                    )) || (
+                      <li className="p-4 rounded-xl bg-white/5 text-sm text-foreground/60">
+                        Adding automated end-to-end tests and internationalization support.
+                      </li>
+                    )}
+                  </ul>
                 </div>
               </div>
             )}

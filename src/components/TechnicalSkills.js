@@ -1,17 +1,49 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { HiOutlineCheckBadge } from "react-icons/hi2";
+import { FaLaptopCode, FaServer, FaTools } from "react-icons/fa";
 
-const frontendSkills = [
-  { name: "HTML5 & CSS", level: "Advanced", progress: 95 },
-  { name: "Tailwind CSS", level: "Advanced", progress: 90 },
-  { name: "JavaScript", level: "Advanced", progress: 85 },
-  { name: "React.js", level: "Intermediate", progress: 75 },
-  { name: "Next.js", level: "Intermediate", progress: 70 },
-  { name: "Node.js", level: "Learning", progress: 40 },
-  { name: "MongoDB", level: "Learning", progress: 35 },
-  { name: "Better Auth", level: "Learning", progress: 30 },
+const skillCategories = [
+  
+  {
+    id: "frontend",
+    title: "Frontend Development",
+    icon: <FaLaptopCode />,
+    description: "Building responsive, animated, and accessible user interfaces.",
+    skills: [
+      { name: "HTML5 & CSS3", level: "Advanced", progress: 95 },
+      { name: "Tailwind CSS", level: "Advanced", progress: 90 },
+      { name: "JavaScript (ES6+)", level: "Advanced", progress: 85 },
+      { name: "React.js", level: "Intermediate", progress: 80 },
+      { name: "Next.js", level: "Intermediate", progress: 75 },
+    ]
+  },
+  {
+    id: "backend",
+    title: "Backend & Database",
+    icon: <FaServer />,
+    description: "Developing REST APIs, server routing, and database management.",
+    skills: [
+      { name: "Node.js", level: "Intermediate", progress: 65 },
+      { name: "Express.js", level: "Intermediate", progress: 65 },
+      { name: "MongoDB", level: "Intermediate", progress: 60 },
+      { name: "REST APIs", level: "Advanced", progress: 80 },
+    ]
+  },
+  {
+    id: "tools",
+    title: "Tools & Authentication",
+    icon: <FaTools />,
+    description: "Version control, deployment platforms, and security tools.",
+    skills: [
+      { name: "Git & GitHub", level: "Advanced", progress: 85 },
+      { name: "Vercel & Netlify", level: "Advanced", progress: 90 },
+      { name: "Better Auth / Firebase", level: "Intermediate", progress: 60 },
+      { name: "VS Code & Figma", level: "Advanced", progress: 85 },
+    ]
+  }
 ];
 
 const SkillBar = ({ skill, idx }) => (
@@ -19,7 +51,7 @@ const SkillBar = ({ skill, idx }) => (
     initial={{ opacity: 0, x: -20 }}
     whileInView={{ opacity: 1, x: 0 }}
     viewport={{ once: true }}
-    transition={{ delay: 0.1 * idx, duration: 0.5 }}
+    transition={{ delay: 0.08 * idx, duration: 0.4 }}
     className="group/item"
   >
     <div className="flex gap-4 items-start mb-3">
@@ -28,10 +60,10 @@ const SkillBar = ({ skill, idx }) => (
       </div>
       <div className="flex-1">
         <div className="flex justify-between items-center mb-2">
-          <h4 className="font-bold text-xl leading-none group-hover/item:text-primary transition-colors">
+          <h4 className="font-bold text-lg leading-none group-hover/item:text-primary transition-colors">
             {skill.name}
           </h4>
-          <span className="text-xs text-foreground/40 font-bold uppercase tracking-widest">
+          <span className="text-[10px] text-foreground/40 font-bold uppercase tracking-widest">
             {skill.level}
           </span>
         </div>
@@ -40,8 +72,8 @@ const SkillBar = ({ skill, idx }) => (
             initial={{ width: 0 }}
             whileInView={{ width: `${skill.progress}%` }}
             viewport={{ once: true }}
-            transition={{ duration: 1.2, delay: 0.2 + idx * 0.1, ease: "easeOut" }}
-            className="h-full bg-gradient-to-r from-primary to-secondary rounded-full relative"
+            transition={{ duration: 1, delay: 0.1 + idx * 0.05, ease: "easeOut" }}
+            className="h-full bg-gradient-to-r from-primary via-secondary to-accent rounded-full relative"
           >
             <div className="absolute inset-0 bg-white/20 animate-pulse-glow rounded-full" />
           </motion.div>
@@ -52,6 +84,8 @@ const SkillBar = ({ skill, idx }) => (
 );
 
 const TechnicalSkills = () => {
+  const [activeCategory, setActiveCategory] = useState("all");
+
   return (
     <section id="skills" className="py-24 bg-black/40 relative overflow-hidden">
       <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
@@ -73,34 +107,71 @@ const TechnicalSkills = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-foreground/40 text-lg uppercase tracking-[0.3em] text-sm font-bold"
+            className="text-foreground/40 text-sm uppercase tracking-[0.3em] font-bold"
           >
-            Technical Proficiency
+            Technical Proficiency & Categorized Stack
           </motion.p>
+
+          {/* Category Filter Tabs */}
+          <div className="flex flex-wrap justify-center gap-3 mt-8">
+            <button
+              onClick={() => setActiveCategory("all")}
+              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                activeCategory === "all"
+                  ? "bg-primary text-white shadow-[0_0_20px_rgba(16,185,129,0.4)]"
+                  : "glass text-foreground/60 hover:text-white border border-white/10"
+              }`}
+            >
+              All Categories
+            </button>
+            {skillCategories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`px-5 py-2.5 rounded-full text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
+                  activeCategory === cat.id
+                    ? "bg-primary text-white shadow-[0_0_20px_rgba(16,185,129,0.4)]"
+                    : "glass text-foreground/60 hover:text-white border border-white/10"
+                }`}
+              >
+                {cat.icon} {cat.title}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="max-w-2xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, type: "spring", bounce: 0.4 }}
-            className="glass p-10 md:p-16 rounded-[3rem] border border-white/5 hover:border-primary/20 transition-all duration-700 shadow-2xl relative group"
-          >
-            <div className="absolute inset-0 rounded-[3rem] bg-linear-to-br from-primary/20 to-secondary/20 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-700 -z-10"></div>
+        {/* Categorized Cards Grid */}
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {skillCategories
+            .filter((cat) => activeCategory === "all" || activeCategory === cat.id)
+            .map((cat, catIdx) => (
+              <motion.div
+                key={cat.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: catIdx * 0.15 }}
+                className="glass p-8 rounded-3xl border border-white/10 hover:border-primary/30 transition-all duration-500 flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="p-3 rounded-2xl bg-primary/10 text-primary text-xl border border-primary/20">
+                      {cat.icon}
+                    </div>
+                    <h3 className="text-xl font-bold text-foreground">{cat.title}</h3>
+                  </div>
+                  <p className="text-foreground/50 text-xs mb-8 leading-relaxed">
+                    {cat.description}
+                  </p>
 
-            <h3 className="text-3xl font-bold mb-16 text-center text-foreground/90 tracking-tight">
-              Frontend <span className="text-primary">Development</span>
-            </h3>
-            
-            <div className="grid grid-cols-1 gap-y-8">
-              {frontendSkills.map((skill, idx) => (
-                <SkillBar key={skill.name} skill={skill} idx={idx} />
-              ))}
-            </div>
-
-            <div className="mt-16 w-full h-px bg-linear-to-r from-transparent via-white/10 to-transparent"></div>
-          </motion.div>
+                  <div className="space-y-6">
+                    {cat.skills.map((skill, idx) => (
+                      <SkillBar key={skill.name} skill={skill} idx={idx} />
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
         </div>
       </div>
     </section>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { FaPhoneAlt, FaWhatsapp, FaEnvelope, FaGlobe, FaGithub, FaLinkedin, FaFacebook } from "react-icons/fa";
 
 const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -64,26 +65,51 @@ const Contact = () => {
           >
             <div>
               <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
-              <div className="space-y-6">
+              <div className="space-y-5">
+                {/* Email */}
                 <a href="mailto:ashik426370@gmail.com" className="flex items-center gap-4 group">
                   <div className="w-12 h-12 rounded-2xl glass flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
-                    <span className="text-xl">📧</span>
+                    <FaEnvelope className="text-xl" />
                   </div>
                   <div>
-                    <div className="text-sm text-foreground/50">Email Address</div>
-                    <div className="font-medium text-lg group-hover:text-primary transition-colors">ashik426370@gmail.com</div>
+                    <div className="text-xs text-foreground/50 font-bold uppercase tracking-wider">Email Address</div>
+                    <div className="font-medium text-base group-hover:text-primary transition-colors">ashik426370@gmail.com</div>
                   </div>
                 </a>
-                <div className="flex items-center gap-4 group">
-                  <div className="w-12 h-12 rounded-2xl glass flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all">
-                    <span className="text-xl">🌐</span>
+
+                {/* Phone */}
+                <a href="tel:+8801983767817" className="flex items-center gap-4 group">
+                  <div className="w-12 h-12 rounded-2xl glass flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                    <FaPhoneAlt className="text-lg" />
                   </div>
                   <div>
-                    <div className="text-sm text-foreground/50">Social Media</div>
+                    <div className="text-xs text-foreground/50 font-bold uppercase tracking-wider">Phone Number</div>
+                    <div className="font-medium text-base group-hover:text-emerald-400 transition-colors">+880 1983-767817</div>
+                  </div>
+                </a>
+
+                {/* WhatsApp */}
+                <a href="https://wa.me/8801983767817" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
+                  <div className="w-12 h-12 rounded-2xl glass flex items-center justify-center text-green-500 group-hover:bg-green-600 group-hover:text-white transition-all">
+                    <FaWhatsapp className="text-xl" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-foreground/50 font-bold uppercase tracking-wider">WhatsApp</div>
+                    <div className="font-medium text-base group-hover:text-green-400 transition-colors">+880 1983-767817</div>
+                  </div>
+                </a>
+
+                {/* Social Media */}
+                <div className="flex items-center gap-4 group">
+                  <div className="w-12 h-12 rounded-2xl glass flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all">
+                    <FaGlobe className="text-xl" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-foreground/50 font-bold uppercase tracking-wider">Social Media</div>
                     <div className="flex gap-4 mt-1">
-                      <a href="https://github.com/Ashik2630" target="_blank" className="hover:text-primary transition-colors font-medium">GitHub</a>
-                      <a href="https://www.linkedin.com/in/ashikur35/" target="_blank" className="hover:text-primary transition-colors font-medium">LinkedIn</a>
-                      <a href="https://www.facebook.com/md.sabbir.468349" target="_blank" className="hover:text-primary transition-colors font-medium">Facebook</a>
+                      <a href="https://github.com/Ashik2630" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors font-medium flex items-center gap-1"><FaGithub /> GitHub</a>
+                      <a href="https://www.linkedin.com/in/ashikur35/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors font-medium flex items-center gap-1"><FaLinkedin /> LinkedIn</a>
+                      <a href="https://www.facebook.com/md.sabbir.468349" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors font-medium flex items-center gap-1"><FaFacebook /> Facebook</a>
                     </div>
                   </div>
                 </div>
